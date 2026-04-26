@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Grove — Page not found</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f6f2e9" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0%25' stop-color='%239fbe7c'/%3E%3Cstop offset='100%25' stop-color='%23355425'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,1,300;9..144,1,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/tokens.css" />
+<style>
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lost {
+    text-align: center;
+    padding: 48px 24px;
+    max-width: 520px;
+  }
+  .lost .brand-mark {
+    width: 72px; height: 72px; border-radius: 50%;
+    margin: 0 auto 32px;
+    background: radial-gradient(circle at 35% 30%, var(--accent-300), var(--accent-700));
+    box-shadow: inset 0 -12px 24px rgba(0,0,0,0.18), 0 4px 18px rgba(44,64,29,0.25);
+    position: relative;
+  }
+  .lost .brand-mark::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 70% 65%, rgba(255,255,255,0) 35%, rgba(0,0,0,0.15) 100%);
+  }
+  .lost .num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+    margin-bottom: 16px;
+  }
+  .lost h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    color: var(--ink-900);
+    margin-bottom: 18px;
+    line-height: 1.05;
+  }
+  .lost h1 em { font-style: italic; color: var(--accent-700); font-weight: 300; }
+  .lost p {
+    color: var(--ink-600);
+    font-size: 17px;
+    line-height: 1.55;
+    margin-bottom: 32px;
+  }
+  .lost a.btn-primary {
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="lost">
+    <div class="brand-mark"></div>
+    <div class="num">404 · Off the path</div>
+    <h1>This clearing<br/>is <em>quiet</em>.</h1>
+    <p>The page you were looking for isn't here. Maybe it never was, or maybe the trail moved. The forest is still growing back at the homepage.</p>
+    <a href="/" class="btn btn-primary">Back to Grove</a>
+  </div>
+</body>
+</html>

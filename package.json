@@ -1,0 +1,10 @@
+{
+  "name": "grove-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public marketing and support site for Grove (grovehealth.org).",
+  "scripts": {
+    "dev": "npx serve .",
+    "deploy": "vercel deploy --prod"
+  }
+}

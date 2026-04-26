@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Grove — Support</title>
+<meta name="description" content="Getting started with Grove, troubleshooting, and direct contact for questions, bug reports, and feature ideas." />
+<meta name="theme-color" content="#f6f2e9" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Grove — Support" />
+<meta property="og:description" content="Getting started with Grove, troubleshooting, and direct contact." />
+<meta property="og:url" content="https://grovehealth.org/support" />
+<meta property="og:image" content="https://grovehealth.org/og.png" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0%25' stop-color='%239fbe7c'/%3E%3Cstop offset='100%25' stop-color='%23355425'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,1,300;9..144,1,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/tokens.css" />
+<style>
+  body { background: var(--bg); }
+
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(1.2) blur(10px);
+    background: rgba(246, 242, 233, 0.78);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 22px; letter-spacing: -0.02em;
+    color: var(--ink-900);
+  }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--accent-300), var(--accent-700));
+    box-shadow: inset 0 -6px 12px rgba(0,0,0,0.18), 0 2px 4px rgba(44,64,29,0.3);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 70% 65%, rgba(255,255,255,0) 35%, rgba(0,0,0,0.15) 100%);
+  }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    padding: 8px 14px; border-radius: var(--r-full);
+    color: var(--ink-700); font-size: var(--t-body-sm);
+  }
+  .nav-links a:hover { background: var(--surface-tint); color: var(--ink-900); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  .sup-hero {
+    padding: 80px 0 40px;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(1000px 300px at 80% 0%, rgba(159, 190, 124, 0.18), transparent 60%);
+  }
+  .sup-hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px; border-radius: var(--r-full);
+    background: var(--bg-raised); border: 1px solid var(--border-strong);
+    font-size: var(--t-caption); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-700);
+  }
+  .sup-hero h1 {
+    font-size: clamp(48px, 6vw, 84px);
+    margin-top: 24px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+  .sup-hero h1 em { font-style: italic; color: var(--accent-700); font-weight: 300; }
+  .sup-hero p.lede {
+    max-width: 620px; font-size: 18px;
+    color: var(--ink-600); margin-top: 18px; line-height: 1.55;
+  }
+
+  .quick-help {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 860px) { .quick-help { grid-template-columns: 1fr; } }
+  .qh-card {
+    display: flex; gap: 16px;
+    padding: 22px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast);
+    text-decoration: none;
+    color: inherit;
+    align-items: flex-start;
+  }
+  .qh-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); color: inherit; }
+  .qh-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--r-md);
+    background: var(--accent-100);
+    color: var(--accent-700);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .qh-card h3 {
+    font-family: var(--font-display); font-size: 20px; font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .qh-card p {
+    color: var(--ink-500); font-size: 14px; margin-top: 4px; line-height: 1.5;
+  }
+
+  .sup-main {
+    padding: 96px 0;
+  }
+  .sup-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 64px;
+  }
+  @media (max-width: 860px) { .sup-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+  .sup-side {
+    position: sticky; top: 100px; align-self: start;
+  }
+  .sup-side h4 {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-500); margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .sup-side ul { list-style: none; padding: 0; margin: 0; }
+  .sup-side li { margin-bottom: 2px; }
+  .sup-side a {
+    display: block;
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: var(--r-sm);
+    color: var(--ink-700);
+    border-left: 2px solid transparent;
+  }
+  .sup-side a:hover { background: var(--surface-tint); color: var(--ink-900); }
+  .sup-side a.active {
+    background: var(--accent-100);
+    color: var(--accent-800);
+    border-left-color: var(--accent-600);
+  }
+
+  .sup-article { max-width: 780px; }
+  .sup-article h2 {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .sup-article h2 em { font-style: italic; color: var(--accent-700); font-weight: 300; }
+  .sup-article h3 {
+    font-family: var(--font-display);
+    font-size: 26px; font-weight: 400; letter-spacing: -0.01em;
+    margin: 56px 0 12px;
+  }
+  .sup-article p {
+    color: var(--ink-700); font-size: 17px; line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .sup-article .lede {
+    font-size: 20px; color: var(--ink-600); margin-bottom: 32px;
+    max-width: 680px; line-height: 1.5;
+  }
+  .sup-article ol, .sup-article ul {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+    margin-bottom: 24px;
+  }
+  .sup-article ol li {
+    counter-increment: step;
+    padding-left: 56px;
+    margin-bottom: 22px;
+    position: relative;
+    font-size: 17px; color: var(--ink-700); line-height: 1.6;
+  }
+  .sup-article ol li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute; left: 0; top: 0;
+    font-family: var(--font-mono);
+    font-size: 13px; color: var(--accent-700);
+    width: 38px;
+    padding-top: 4px;
+    border-top: 1px solid var(--accent-300);
+  }
+  .sup-article ol li strong {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 400;
+    color: var(--ink-900);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .callout {
+    background: linear-gradient(180deg, #fbf7ee, #f2eadb);
+    border: 1px solid rgba(100, 80, 50, 0.14);
+    padding: 20px 24px;
+    border-radius: var(--r-md);
+    margin: 24px 0;
+    display: flex; gap: 14px;
+    align-items: flex-start;
+  }
+  .callout .ci {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent-200); color: var(--accent-800);
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-size: 16px; font-weight: 500;
+  }
+  .callout p { margin: 0; font-size: 15px; color: var(--ink-700); line-height: 1.55; }
+  .callout strong { color: var(--ink-900); font-weight: 500; }
+
+  .contact {
+    background: var(--bark-900);
+    color: var(--ink-on-dark);
+    padding: 120px 0;
+    position: relative; overflow: hidden;
+  }
+  .contact canvas.bg {
+    position: absolute; inset: 0; opacity: 0.2; pointer-events: none;
+    width: 100%; height: 100%;
+  }
+  .contact .container { position: relative; z-index: 2; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .contact h2 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300; color: var(--ink-on-dark);
+    letter-spacing: -0.025em; line-height: 1.02;
+  }
+  .contact h2 em { font-style: italic; color: var(--accent-300); font-weight: 300; }
+  .contact p.lede {
+    color: rgba(242, 246, 237, 0.72);
+    font-size: 18px; line-height: 1.55; margin-top: 20px;
+  }
+  .contact-meta { margin-top: 40px; }
+  .contact-meta .row {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 0; border-top: 1px solid rgba(242,246,237,0.1);
+  }
+  .contact-meta .row:first-child { border-top: none; }
+  .contact-meta .lbl {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(242,246,237,0.5);
+    width: 120px; flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .contact-meta .val { color: var(--ink-on-dark); font-size: 15px; }
+  .contact-meta a { color: var(--accent-300); }
+
+  .contact-form {
+    background: rgba(242, 246, 237, 0.04);
+    border: 1px solid rgba(242, 246, 237, 0.12);
+    border-radius: var(--r-lg);
+    padding: 32px;
+    backdrop-filter: blur(10px);
+  }
+  .contact-form .label {
+    color: rgba(242, 246, 237, 0.6);
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .contact-form .input, .contact-form .textarea, .contact-form .select {
+    background: rgba(242, 246, 237, 0.06);
+    border: 1px solid rgba(242, 246, 237, 0.14);
+    color: var(--ink-on-dark);
+  }
+  .contact-form .input::placeholder, .contact-form .textarea::placeholder {
+    color: rgba(242, 246, 237, 0.35);
+  }
+  .contact-form .input:focus, .contact-form .textarea:focus, .contact-form .select:focus {
+    border-color: var(--accent-300);
+    box-shadow: 0 0 0 3px rgba(159, 190, 124, 0.2);
+  }
+  .contact-form .select {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, rgba(242,246,237,0.5) 50%),
+      linear-gradient(-45deg, transparent 50%, rgba(242,246,237,0.5) 50%);
+    background-position: right 20px top 20px, right 15px top 20px;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  .field-row { margin-bottom: 18px; }
+  .field-row-split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .contact-form button.btn-primary {
+    background: var(--bg-raised); color: var(--ink-900);
+    width: 100%; justify-content: center; padding: 16px;
+    margin-top: 6px;
+  }
+  .contact-form button.btn-primary:hover { background: var(--bg); color: var(--ink-900); }
+  .contact-form button.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-error {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--r-sm);
+    background: rgba(196, 75, 99, 0.15);
+    border: 1px solid rgba(196, 75, 99, 0.4);
+    color: #f5cdd4;
+    font-size: 14px;
+    display: none;
+  }
+  .form-error.visible { display: block; }
+
+  .success {
+    display: none; padding: 32px; text-align: center;
+  }
+  .success.visible { display: block; }
+  .success h3 {
+    font-family: var(--font-display); font-size: 26px; font-weight: 400;
+    color: var(--ink-on-dark); margin-bottom: 12px;
+  }
+  .success p { color: rgba(242,246,237,0.7); font-size: 15px; }
+  .success .seed {
+    width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 20px;
+    background: radial-gradient(circle at 35% 30%, var(--accent-300), var(--accent-700));
+    box-shadow: inset 0 -6px 12px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.3);
+    animation: grow 1.2s var(--ease-out);
+  }
+  @keyframes grow {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  footer.site {
+    padding: 48px 0;
+    background: var(--ink-900);
+    color: rgba(242,246,237,0.55);
+    font-size: var(--t-body-sm);
+  }
+  footer.site .row { justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  footer.site a { color: rgba(242,246,237,0.8); }
+  footer.site .brand { color: var(--ink-on-dark); }
+  footer.site .f-links { display: flex; gap: 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="container topnav-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark"></span>
+      <span>Grove</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/support" aria-current="page" style="background: var(--surface-tint); color: var(--ink-900);">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <a href="#contact" class="btn btn-primary" style="padding: 10px 18px; font-size: 14px;">Contact us</a>
+  </div>
+</nav>
+
+<header class="sup-hero">
+  <div class="container">
+    <span class="eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7L2 14l10 5 10-5M2 19l10 5 10-5"/></svg>
+      Support &amp; help
+    </span>
+    <h1>How can we<br/><em>tend</em> to you?</h1>
+    <p class="lede">A small, honest help center. If your question isn't here, write us directly — we read every email and reply personally.</p>
+
+    <div class="quick-help">
+      <a class="qh-card" href="#get-started">
+        <div class="qh-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Getting started</h3>
+          <p>Install Grove, grant HealthKit, and wait one good night.</p>
+        </div>
+      </a>
+      <a class="qh-card" href="#contact">
+        <div class="qh-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Contact us</h3>
+          <p>Bug reports, account questions, suggestions — we read every message.</p>
+        </div>
+      </a>
+      <a class="qh-card" href="mailto:hello@grovehealth.org">
+        <div class="qh-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <path d="M22 6l-10 7L2 6"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Write directly</h3>
+          <p>hello@grovehealth.org — a real inbox, a real reply.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="sup-main">
+  <div class="container sup-grid">
+    <aside class="sup-side">
+      <h4>Getting started</h4>
+      <ul>
+        <li><a href="#before-you-begin" class="active">Before you begin</a></li>
+        <li><a href="#install">Install &amp; grant access</a></li>
+        <li><a href="#first-read">Your first read</a></li>
+        <li><a href="#sync">Sync &amp; data</a></li>
+        <li><a href="#troubleshooting">If something's off</a></li>
+      </ul>
+      <h4 style="margin-top: 32px;">More</h4>
+      <ul>
+        <li><a href="#contact">Contact support</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of service</a></li>
+      </ul>
+    </aside>
+
+    <article class="sup-article" id="get-started">
+      <h2>Getting started<br/>with <em>Grove</em>.</h2>
+      <p class="lede">A short setup. If you've used the Health app before, the whole thing takes about three minutes — plus one good night's sleep before your first read.</p>
+
+      <h3 id="before-you-begin">Before you begin</h3>
+      <p>You'll need:</p>
+      <ul style="list-style: none; padding: 0; counter-reset: none;">
+        <li style="padding-left: 28px; position: relative; counter-increment: none; margin-bottom: 10px; font-size: 16px;">
+          <span style="position: absolute; left: 0; top: 2px; color: var(--accent-600);">✦</span>
+          An iPhone running iOS 16 or later
+        </li>
+        <li style="padding-left: 28px; position: relative; counter-increment: none; margin-bottom: 10px; font-size: 16px;">
+          <span style="position: absolute; left: 0; top: 2px; color: var(--accent-600);">✦</span>
+          An Apple Watch (optional but recommended for richer overnight HRV and sleep)
+        </li>
+        <li style="padding-left: 28px; position: relative; counter-increment: none; margin-bottom: 10px; font-size: 16px;">
+          <span style="position: absolute; left: 0; top: 2px; color: var(--accent-600);">✦</span>
+          About three minutes for setup, plus one full night of sleep before your first recovery read
+        </li>
+      </ul>
+
+      <h3 id="install">Install &amp; grant access</h3>
+      <ol>
+        <li>
+          <strong>Download Grove from the App Store.</strong>
+          The app installs on your iPhone. There's no separate Watch app to find — Grove reads your Apple Watch data through the Health app on iPhone.
+        </li>
+        <li>
+          <strong>Sign up.</strong>
+          Email and password, or sign in with Apple or Google. You'll confirm your email with a code, then land on the home screen.
+        </li>
+        <li>
+          <strong>Grant HealthKit permission.</strong>
+          Grove asks to read HRV, resting heart rate, heart rate, sleep, respiratory rate, SpO₂, active energy, and workouts. Everything is read locally on your device — your raw biometric data is never uploaded to a server.
+        </li>
+      </ol>
+
+      <div class="callout">
+        <div class="ci">✦</div>
+        <p><strong>Tip:</strong> If you wear your Apple Watch overnight, your sleep tracking and HRV will be richer within a few nights. Grove needs about one full night of sleep data before your first meaningful recovery read — the home screen will be quiet until then.</p>
+      </div>
+
+      <h3 id="first-read">Your first read</h3>
+      <p>Grove computes your first recovery score the morning after your first night of HealthKit sleep data. Until then, your home screen will look intentionally quiet — no fake numbers, no filler. Once a night of data arrives, your forest plants its first sapling and begins to evolve.</p>
+      <p>The biome reflects a rolling 14-day window of recovery, sleep, and strain. The first week is foundational — it sets the baseline against which future days are measured. Be patient with the first seven nights.</p>
+
+      <h3 id="sync">Sync &amp; data</h3>
+      <p>Grove reads fresh data from HealthKit every time you open the app, and again in the background while it's running. Your forest updates at most once per hour — we found more frequent refreshes made the biome feel restless rather than restful.</p>
+      <p>Your raw HealthKit data stays on your device. Your computed biome state and score history sync to a private Grove backend so your forest is consistent across reinstalls. If you sign in to Grove on another device, your biome travels with you.</p>
+
+      <h3 id="troubleshooting">If something feels off</h3>
+      <ol>
+        <li>
+          <strong>The biome looks stuck.</strong>
+          Grove refreshes hourly, not instantly. If it's been more than a day since anything visibly changed, swipe down on the home screen to force a sync. If that doesn't help, quit and reopen the app.
+        </li>
+        <li>
+          <strong>HRV readings seem low or noisy.</strong>
+          HRV varies dramatically by sensor wear, body position, and time of measurement. Grove weights overnight readings heavily for this reason. Give it a full week before drawing conclusions.
+        </li>
+        <li>
+          <strong>HealthKit data isn't appearing.</strong>
+          Open the Health app on iPhone → Sources → Grove. Confirm every category is toggled on. If they are and Grove still looks empty, deleting and reinstalling Grove usually fixes it without losing your account.
+        </li>
+        <li>
+          <strong>Subscription or restore questions.</strong>
+          In Grove, go to Profile → Restore Purchases. Apple manages billing — to cancel, go to Settings → Apple ID → Subscriptions on your iPhone.
+        </li>
+      </ol>
+
+      <div class="callout">
+        <div class="ci">?</div>
+        <p><strong>Still stuck?</strong> Write to us using the form below. Include your iPhone model, your watch model if you wear one, and what you've tried. We'll respond within a day, usually less.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<section class="contact" id="contact">
+  <canvas class="bg" id="contact-bg"></canvas>
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <h2>Write to<br/>the <em>gardeners</em>.</h2>
+        <p class="lede">Bug reports, questions, feature ideas, or just a hello. A small team reads every message and replies personally — no ticket queue, no bots.</p>
+
+        <div class="contact-meta">
+          <div class="row">
+            <div class="lbl">Email</div>
+            <div class="val"><a href="mailto:hello@grovehealth.org">hello@grovehealth.org</a></div>
+          </div>
+          <div class="row">
+            <div class="lbl">Response time</div>
+            <div class="val">Usually within a day.</div>
+          </div>
+          <div class="row">
+            <div class="lbl">Urgent?</div>
+            <div class="val">Mark your email subject <span class="mono" style="color: var(--accent-300);">URGENT</span> and we'll see it first.</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form">
+        <div class="field-row-split">
+          <div class="field-row">
+            <label class="label" for="f-name">Name</label>
+            <input class="input" id="f-name" name="name" type="text" placeholder="First name" required />
+          </div>
+          <div class="field-row">
+            <label class="label" for="f-email">Email</label>
+            <input class="input" id="f-email" name="email" type="email" placeholder="you@forest.test" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <label class="label" for="f-topic">Topic</label>
+          <select class="select" id="f-topic" name="topic">
+            <option>Getting started</option>
+            <option>Bug report</option>
+            <option>Sync or data issue</option>
+            <option>Account &amp; billing</option>
+            <option>Feature request</option>
+            <option>Press / partnerships</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="label" for="f-device">Device (optional)</label>
+          <input class="input" id="f-device" name="device" type="text" placeholder="e.g. Apple Watch Series 9, iPhone 15 Pro" />
+        </div>
+        <div class="field-row">
+          <label class="label" for="f-msg">What's happening?</label>
+          <textarea class="textarea" id="f-msg" name="message" placeholder="Tell us what you're seeing. The more detail, the better we can help." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="f-submit">Send to the gardeners</button>
+        <div class="form-error" id="f-error" role="alert"></div>
+      </form>
+
+      <div class="contact-form success" id="success">
+        <div class="seed"></div>
+        <h3>Thanks — a sapling is planted.</h3>
+        <p>We'll write back soon. If it's urgent and you don't hear from us within a day, email <a href="mailto:hello@grovehealth.org" style="color: var(--accent-300);">hello@grovehealth.org</a> directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container row">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>Grove</span>
+    </div>
+    <div class="f-links">
+      <a href="/">Home</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <div class="mono">© 2026 Grove Health</div>
+  </div>
+</footer>
+
+<script src="/assets/biome.js"></script>
+<script>
+  const bg = document.getElementById('contact-bg');
+  const biome = new GroveBiome(bg, { vitality: 0.85, seed: 223 });
+  biome.start();
+
+  const sideLinks = document.querySelectorAll('.sup-side a[href^="#"]');
+  const sections = Array.from(sideLinks).map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    return el ? { a, el } : null;
+  }).filter(Boolean);
+
+  function updateActive() {
+    const y = window.scrollY + 120;
+    let current = sections[0];
+    for (const s of sections) {
+      if (s.el.offsetTop <= y) current = s;
+    }
+    sideLinks.forEach(a => a.classList.remove('active'));
+    if (current) current.a.classList.add('active');
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkokagro';
+
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('f-submit');
+  const errorEl = document.getElementById('f-error');
+  const successEl = document.getElementById('success');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.classList.remove('visible');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    const name = form.name.value.trim();
+    const topic = form.topic.value;
+
+    const payload = {
+      name,
+      email: form.email.value.trim(),
+      topic,
+      device: form.device.value.trim(),
+      message: form.message.value.trim(),
+      _subject: `[Grove Support] ${topic} — from ${name}`,
+    };
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        successEl.classList.add('visible');
+        successEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      const msg = data?.errors?.[0]?.message || `Request failed (${res.status})`;
+      throw new Error(msg);
+    } catch (err) {
+      errorEl.textContent = err.message + ' — or email hello@grovehealth.org directly.';
+      errorEl.classList.add('visible');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send to the gardeners';
+    }
+  });
+</script>
+</body>
+</html>
